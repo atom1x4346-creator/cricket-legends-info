@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cricket Legends — The Greatest of the Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pitch-dark:   #0E2318;
+      --pitch-green:  #1A3C2E;
+      --pitch-mid:    #245C43;
+      --gold:         #C9A84C;
+      --gold-light:   #E8C97A;
+      --ball-red:     #B22222;
+      --cream:        #F5EDD6;
+      --off-white:    #FAF7F0;
+      --ink:          #1A1A1A;
+      --muted:        #6B6B5E;
+      --card-bg:      #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(14,35,24,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--cream); font-weight: 400; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(245,237,214,0.75);
+      text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--pitch-dark);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 5vw 60px;
+    }
+
+    /* Pitch lines background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 58px,
+          rgba(36,92,67,0.18) 58px,
+          rgba(36,92,67,0.18) 60px
+        );
+      pointer-events: none;
+    }
+
+    /* Cricket ball ambient */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(178,34,34,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 7.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--cream);
+      margin-bottom: 0.3em;
+      opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(245,237,214,0.6);
+      max-width: 520px;
+      line-height: 1.7;
+      margin: 1.5rem auto 2.5rem;
+      opacity: 0; animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--pitch-dark);
+      padding: 0.85rem 2.4rem;
+      border-radius: 2px;
+      font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      opacity: 0; animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(245,237,214,0.35);
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
+    }
+    .scroll-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── PITCH DIVIDER ── */
+    .pitch-divider {
+      width: 100%; overflow: hidden;
+      line-height: 0; background: var(--pitch-dark);
+    }
+    .pitch-divider svg { display: block; width: 100%; }
+
+    /* ── SECTION SHARED ── */
+    .section {
+      padding: 6rem 5vw;
+    }
+    .section-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--pitch-dark);
+      margin-bottom: 1rem;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── CREASE LINE ── */
+    .crease {
+      width: 80px; height: 3px;
+      background: var(--gold);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .crease::after {
+      content: '';
+      position: absolute;
+      right: -20px; top: 0;
+      width: 12px; height: 3px;
+      background: var(--ball-red);
+    }
+
+    /* ── CRICKETERS GRID ── */
+    #legends { background: var(--off-white); }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Flip card */
+    .player-card {
+      height: 420px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .card-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .player-card:hover .card-inner,
+    .player-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* Front */
+    .card-front {
+      background: var(--pitch-green);
+      display: flex; flex-direction: column;
+    }
+    .card-img-wrap {
+      flex: 1;
+      background: var(--pitch-mid);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .card-avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900;
+      color: var(--gold);
+      background: var(--pitch-dark);
+      letter-spacing: -0.02em;
+      position: relative; z-index: 1;
+    }
+    .card-flag {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: 1.8rem;
+    }
+    .card-role-badge {
+      position: absolute; bottom: 1rem; left: 1rem;
+      background: var(--ball-red);
+      color: white;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+    .card-info {
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: var(--pitch-green);
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+    .card-country {
+      font-size: 0.78rem; color: rgba(245,237,214,0.55);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Back */
+    .card-back {
+      background: var(--pitch-dark);
+      transform: rotateY(180deg);
+      padding: 2rem 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    .back-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .back-tagline {
+      font-size: 0.78rem;
+      color: rgba(245,237,214,0.45);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat-box {
+      background: rgba(36,92,67,0.3);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 3px;
+      padding: 0.7rem 0.75rem;
+    }
+    .stat-val {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.4rem; font-weight: 500;
+      color: var(--cream);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.65rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.2rem;
+      display: block;
+    }
+    .back-bio {
+      font-size: 0.78rem;
+      color: rgba(245,237,214,0.55);
+      line-height: 1.7;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding-top: 1rem;
+    }
+    .back-hint {
+      font-size: 0.65rem; color: rgba(245,237,214,0.25);
+      text-align: center; letter-spacing: 0.08em;
+    }
+
+    /* ── RECORDS BANNER ── */
+    #records {
+      background: var(--pitch-green);
+      padding: 5rem 5vw;
+    }
+    #records .section-title { color: var(--cream); }
+    #records .section-label { color: var(--gold-light); }
+    #records .crease { background: var(--gold); }
+
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .record-card {
+      background: rgba(14,35,24,0.5);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 1.75rem 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .record-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .record-num {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 2.5rem; font-weight: 500;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .record-desc {
+      font-size: 0.82rem; color: rgba(245,237,214,0.65);
+      line-height: 1.6;
+    }
+    .record-player {
+      font-size: 0.7rem; color: var(--gold-light);
+      margin-top: 0.6rem; font-style: italic;
+    }
+
+    /* ── TIMELINE ── */
+    #history { background: var(--cream); }
+
+    .timeline {
+      position: relative;
+      max-width: 720px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; top: 0; bottom: 0; left: 22px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    }
+    .timeline-item {
+      display: flex; gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .tl-year {
+      width: 46px; flex-shrink: 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--pitch-dark);
+      padding-top: 0.2rem;
+      text-align: center;
+      position: relative;
+    }
+    .tl-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--cream);
+      position: absolute;
+      top: 6px; left: 50%; transform: translateX(-50%);
+      z-index: 1;
+    }
+    .tl-content {
+      flex: 1;
+      background: white;
+      border-left: 3px solid var(--gold);
+      border-radius: 3px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--pitch-dark);
+      margin-bottom: 0.3rem;
+    }
+    .tl-desc {
+      font-size: 0.82rem; color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--pitch-dark);
+      color: rgba(245,237,214,0.4);
+      text-align: center;
+      padding: 2.5rem 5vw;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--gold); font-weight: 600; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .players-grid { grid-template-columns: 1fr; }
+      .records-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cricket <span>Legends</span></div>
+  <ul class="nav-links">
+    <li><a href="#legends">Players</a></li>
+    <li><a href="#records">Records</a></li>
+    <li><a href="#history">History</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Est. 1877 · The Gentleman's Game</p>
+  <h1 class="hero-title">Where <em>Legends</em><br>are Forged</h1>
+  <p class="hero-sub">From the dusty pitches of Mumbai to the hallowed Lords outfield — celebrating the men who turned bat and ball into poetry.</p>
+  <a href="#legends" class="hero-cta">Meet the Legends</a>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div class="pitch-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,60 1080,0 1440,60 L1440,0 L0,0 Z" fill="#0E2318"/>
+    <path d="M0,0 C360,60 1080,0 1440,60" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- LEGENDS -->
+<section class="section" id="legends">
+  <p class="section-label">The Greats</p>
+  <h2 class="section-title">Famous Cricketers</h2>
+  <div class="crease"></div>
+  <p class="section-intro">Hover over any card to reveal career statistics and the story behind each legend. Ten cricketers who redefined what was possible on a cricket field.</p>
+
+  <div class="players-grid" id="playersGrid"></div>
+</section>
+
+<!-- RECORDS -->
+<section id="records">
+  <p class="section-label">By the Numbers</p>
+  <h2 class="section-title">All-Time Records</h2>
+  <div class="crease"></div>
+  <div class="records-grid">
+    <div class="record-card">
+      <span class="record-num">100</span>
+      <p class="record-desc">International centuries across Tests and ODIs</p>
+      <p class="record-player">Sachin Tendulkar</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">15,921</span>
+      <p class="record-desc">Test runs — the most ever scored in the longest format</p>
+      <p class="record-player">Sachin Tendulkar</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">800</span>
+      <p class="record-desc">Test wickets — an unreachable mountain for pace bowlers</p>
+      <p class="record-player">Muttiah Muralitharan</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">664*</span>
+      <p class="record-desc">Highest individual innings in first-class cricket</p>
+      <p class="record-player">Hanif Mohammad</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">36</span>
+      <p class="record-desc">Test match centuries — most by a batsman in the modern era</p>
+      <p class="record-player">Ricky Ponting</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">519</span>
+      <p class="record-desc">ODI wickets — the most in the 50-over format</p>
+      <p class="record-player">Muttiah Muralitharan</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">18,426</span>
+      <p class="record-desc">Total international runs — the all-format peak</p>
+      <p class="record-player">Sachin Tendulkar</p>
+    </div>
+    <div class="record-card">
+      <span class="record-num">5</span>
+      <p class="record-desc">ICC Cricket World Cup titles — the most by any nation</p>
+      <p class="record-player">Australia</p>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="section" id="history">
+  <p class="section-label">Through the Ages</p>
+  <h2 class="section-title">Milestones in Cricket</h2>
+  <div class="crease"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-year">1877<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">First Test Match</p>
+        <p class="tl-desc">Australia beat England by 45 runs at the MCG in Melbourne — the first ever Test match in history.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">1932<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">The Bodyline Series</p>
+        <p class="tl-desc">England's controversial leg theory bowling, led by Harold Larwood, targeted Don Bradman and sparked a diplomatic crisis between England and Australia.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">1975<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">First Cricket World Cup</p>
+        <p class="tl-desc">West Indies won the inaugural ICC Cricket World Cup in England, defeating Australia in the final at Lord's.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">1983<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">India's Kapil Dev Miracle</p>
+        <p class="tl-desc">India, 500/1 underdogs, beat the mighty West Indies in the World Cup final under Kapil Dev's captaincy — changing Indian cricket forever.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">2003<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Sachin's 100th Century Era Begins</p>
+        <p class="tl-desc">Tendulkar's relentless run accumulation cements his status as the greatest batsman of all time, a journey that ends with 100 international tons.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">2007<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">T20 World Cup — New Format, New Era</p>
+        <p class="tl-desc">India wins the inaugural ICC T20 World Cup, and MS Dhoni's cool-headed captaincy launches the explosive short-format revolution.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-year">2023<div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">The Bazball Revolution</p>
+        <p class="tl-desc">England's fearless, attacking Test approach under Stokes and McCullum transforms how Test cricket is played and watched worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Cricket Legends</strong> — A tribute to the greatest cricketers of all time.</p>
+  <p>Statistics accurate as of career end / last available data. For fans, by fans.</p>
+</footer>
+
+<script>
+  const players = [
+    {
+      name: "Sachin Tendulkar",
+      initials: "ST",
+      country: "India",
+      flag: "🇮🇳",
+      role: "Batsman",
+      tagline: "The Little Master — a nation's dream in batting gloves.",
+      stats: [
+        { val: "15,921", label: "Test Runs" },
+        { val: "100",    label: "Int'l 100s" },
+        { val: "18,426", label: "Total Runs" },
+        { val: "24 yrs", label: "Career" },
+      ],
+      bio: "Debuted at 16. Retired with 100 international centuries, 664 international matches, and a billion hearts. The benchmark of batting perfection."
+    },
+    {
+      name: "Sir Donald Bradman",
+      initials: "DB",
+      country: "Australia",
+      flag: "🇦🇺",
+      role: "Batsman",
+      tagline: "A Test average of 99.94 — the most famous number in sport.",
+      stats: [
+        { val: "99.94", label: "Test Average" },
+        { val: "6,996", label: "Test Runs" },
+        { val: "29",    label: "Test 100s" },
+        { val: "1928–48", label: "Career" },
+      ],
+      bio: "Statistically the greatest cricketer in history. His 99.94 Test average is further ahead of second place than any sporting record in any major sport."
+    },
+    {
+      name: "Brian Lara",
+      initials: "BL",
+      country: "West Indies",
+      flag: "🏏",
+      role: "Batsman",
+      tagline: "The Prince of Port of Spain — elegance and explosiveness combined.",
+      stats: [
+        { val: "11,953", label: "Test Runs" },
+        { val: "400*",   label: "Highest Score" },
+        { val: "34",     label: "Test 100s" },
+        { val: "17 yrs", label: "Career" },
+      ],
+      bio: "Holder of the highest individual Test score (400*) and first-class score (501*). A left-handed genius whose batting was pure art."
+    },
+    {
+      name: "Muttiah Muralitharan",
+      initials: "MM",
+      country: "Sri Lanka",
+      flag: "🇱🇰",
+      role: "Spinner",
+      tagline: "800 Test wickets. The greatest wicket-taker the game has ever seen.",
+      stats: [
+        { val: "800",  label: "Test Wickets" },
+        { val: "519",  label: "ODI Wickets" },
+        { val: "22.72", label: "Test Average" },
+        { val: "18 yrs", label: "Career" },
+      ],
+      bio: "The most wickets in Tests AND ODIs. His doosra and off-break combination bamboozled the finest batsmen of two decades across all conditions."
+    },
+    {
+      name: "Sir Vivian Richards",
+      initials: "VR",
+      country: "West Indies",
+      flag: "🏏",
+      role: "Batsman",
+      tagline: "The Master Blaster — fearless, powerful, imperious.",
+      stats: [
+        { val: "8,540",  label: "Test Runs" },
+        { val: "47.00",  label: "Test Average" },
+        { val: "24",     label: "Test 100s" },
+        { val: "1974–91", label: "Career" },
+      ],
+      bio: "Regarded as the most feared batsman of his era. Never wore a helmet. His ODI strike rate of 90.20 was decades ahead of its time."
+    },
+    {
+      name: "Shane Warne",
+      initials: "SW",
+      country: "Australia",
+      flag: "🇦🇺",
+      role: "Leg Spinner",
+      tagline: "The Ball of the Century changed cricket — and his 708 wickets sealed the legend.",
+      stats: [
+        { val: "708",  label: "Test Wickets" },
+        { val: "25.41", label: "Test Average" },
+        { val: "194",  label: "Tests Played" },
+        { val: "15 yrs", label: "Career" },
+      ],
+      bio: "Revived leg-spin bowling for a generation. His first ball in Ashes cricket — the 'Ball of the Century' to Mike Gatting — is perhaps the most famous delivery ever bowled."
+    },
+    {
+      name: "MS Dhoni",
+      initials: "MSD",
+      country: "India",
+      flag: "🇮🇳",
+      role: "Wicket-Keeper",
+      tagline: "Captain Cool — ice in his veins and a helicopter in his wrists.",
+      stats: [
+        { val: "10,773", label: "ODI Runs" },
+        { val: "50.57",  label: "Test Average" },
+        { val: "3 ICC",  label: "Titles Won" },
+        { val: "16 yrs", label: "Career" },
+      ],
+      bio: "Won every ICC trophy available as captain — WC 2007 (T20), WC 2011 (ODI), CT 2013. The last-ball six in the 2011 WC final defines a generation of Indian cricket."
+    },
+    {
+      name: "Wasim Akram",
+      initials: "WA",
+      country: "Pakistan",
+      flag: "🇵🇰",
+      role: "Fast Bowler",
+      tagline: "The Sultan of Swing — the greatest left-arm fast bowler in history.",
+      stats: [
+        { val: "414",  label: "Test Wickets" },
+        { val: "502",  label: "ODI Wickets" },
+        { val: "23.62", label: "Test Average" },
+        { val: "18 yrs", label: "Career" },
+      ],
+      bio: "Master of reverse swing and conventional swing. His devastating double-wicket burst in the 1992 World Cup final sealed Pakistan's only World Cup title."
+    },
+    {
+      name: "Ricky Ponting",
+      initials: "RP",
+      country: "Australia",
+      flag: "🇦🇺",
+      role: "Batsman / Captain",
+      tagline: "Australia's greatest captain and one of its finest batsmen.",
+      stats: [
+        { val: "13,378", label: "Test Runs" },
+        { val: "51.85",  label: "Test Average" },
+        { val: "41",     label: "Test 100s" },
+        { val: "17 yrs", label: "Career" },
+      ],
+      bio: "Led Australia to back-to-back World Cup titles in 2003 and 2007. Second only to Tendulkar in total Test runs. A fierce competitor with an imperious pull shot."
+    },
+    {
+      name: "Kapil Dev",
+      initials: "KD",
+      country: "India",
+      flag: "🇮🇳",
+      role: "All-Rounder",
+      tagline: "India's first great fast bowler — and the man who delivered the World Cup.",
+      stats: [
+        { val: "434",  label: "Test Wickets" },
+        { val: "5,248", label: "Test Runs" },
+        { val: "175*", label: "Best ODI Innings" },
+        { val: "16 yrs", label: "Career" },
+      ],
+      bio: "His 175* against Zimbabwe in the 1983 WC, scored without a TV recording, is one of cricket's greatest mythical innings. India's first great all-rounder and a national hero."
+    },
+  ];
+
+  function buildCard(p) {
+    const card = document.createElement('div');
+    card.className = 'player-card';
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-img-wrap">
+            <div class="card-avatar">${p.initials}</div>
+            <div class="card-flag">${p.flag}</div>
+            <div class="card-role-badge">${p.role}</div>
+          </div>
+          <div class="card-info">
+            <div class="card-name">${p.name}</div>
+            <div class="card-country">${p.country}</div>
+          </div>
+        </div>
+        <div class="card-back">
+          <div>
+            <div class="back-name">${p.name}</div>
+            <div class="back-tagline">"${p.tagline}"</div>
+            <div class="stats-grid">
+              ${p.stats.map(s => `
+                <div class="stat-box">
+                  <span class="stat-val">${s.val}</span>
+                  <span class="stat-label">${s.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="back-bio">${p.bio}</div>
+          <div class="back-hint">Hover to flip back</div>
+        </div>
+      </div>`;
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    return card;
+  }
+
+  const grid = document.getElementById('playersGrid');
+  players.forEach(p => grid.appendChild(buildCard(p)));
+</script>
+</body>
+</html>
